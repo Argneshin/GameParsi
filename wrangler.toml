@@ -1,0 +1,10 @@
+name = "gameparsi"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+[[kv_namespaces]]
+binding = "GAMEPARSI_KV"
+id = "PASTE_YOUR_KV_ID_HERE"
+
+[vars]
+BASE_URL = "https://gameparsi.YOUR-SUBDOMAIN.workers.dev"
