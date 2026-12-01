@@ -74,4 +74,20 @@ async function apiVerify(request, env) {
   if (!token || !name) return json({ ok: false, error: "bad_input" }, 400);
 
   const raw = await env.GAMEPARSI_KV.get(`msg:${token}`);
-  if (!raw) return json({ ok: false,
+  if (!raw) return json({ ok: false, error: "not_found" }, 404);
+
+  const data = JSON.parse(raw);
+  const match = data.receiver.toLowerCase() === name.toLowerCase();
+  return json({ ok: match, error: match ? undefined : "wrong_name" }, match ? 200 : 403);
+}
+
+async function apiMessage(request, env, token) {
+  token = (token || "").replace(/[^a-z0-9]/gi, "");
+  if (!token) return json({ ok: false, error: "bad_token" }, 400);
+
+  const raw = await env.GAMEPARSI_KV.get(`msg:${token}`);
+  if (!raw) return json({ ok: false, error: "not_found" }, 404);
+
+  const data = JSON.parse(raw);
+  return json({ ok: true, sender: data.sender, message: data.message });
+}
