@@ -24,10 +24,13 @@ gameparsi/
 │
 ├── 📁 scripts/                     # BUILD HELPERS — اسکریپت‌های ساخت
 │   └── 📄 generate-games.mjs       # Builds src/games.generated.js — رجیستری بازی‌ها رو می‌سازه
+│                                   #   `--check` fails when the committed registry is stale
+│                                   #   `--check` اگه رجیستری کامیت‌شده کهنه باشه با خطا خارج می‌شه
 │
 ├── 📁 public/                      # STATIC ASSETS — فایل‌های استاتیک
-│   ├── 📄 logo.svg                 # App logo — لوگوی برنامه
-│   ├── 📄 favicon.ico              # Browser icon — آیکون مرورگر
+│   ├── 📄 logo.svg                 # App logo, full wordmark — لوگوی کامل برنامه
+│   ├── 📄 logo-mark.svg            # Compact mark for the header — نشان فشرده هدر
+│   ├── 📄 favicon.svg              # Browser tab icon — آیکون تب مرورگر
 │   └── 📁 fonts/                   # Self-hosted fonts — فونت‌های محلی
 │       ├── 📄 Vazirmatn-variable.woff2   # Persian variable font — فونت متغیر فارسی
 │       └── 📄 Inter-variable.woff2       # Latin variable font — فونت متغیر لاتین
@@ -44,13 +47,12 @@ gameparsi/
 │   │                               #   HMAC signing, verify, login, logout
 │   │                               #   امضای HMAC، تایید، لاگین، خروج
 │   │
-│   ├── 📄 i18n.js                  # Translations dict — دیکشنری ترجمه
 │   │                               #   fa + en strings, helper t(lang, key)
 │   │                               #   رشته‌های fa و en، تابع کمکی t(lang, key)
 │   │
-│   ├── 📄 qr.js                    # QR generator — تولید QR
-│   │                               #   Uses @goker/qr-code (Workers-safe)
-│   │                               #   از @goker/qr-code استفاده می‌کنه (سازگار با Workers)
+│   ├── 📄 qr.js                    # QR SVG via uqr — تولید QR با uqr
+│   │                               #   Self-contained, no dependencies
+│   │                               #   مستقل، بدون وابستگی
 │   │
 │   ├── 📄 utils.js                 # Helpers — ابزارهای کمکی
 │   │                               #   json(), html(), escapeHtml(),
@@ -101,17 +103,14 @@ gameparsi/
 | **EN** | The main Worker logic. Only the router (`index.js`) is the entry point. |
 | **FA** | منطق اصلی ورکر. فقط روتر (`index.js`) نقطه وروده. |
 
-**`index.js`** — All HTTP routing happens here. Game modules come from the static registry in `src/games.generated.js` (built by `scripts/generate-games.mjs`), because Wrangler bundles with esbuild and has no `import.meta.glob`.
-**`index.js`** — تمام روتیگ HTTP اینجاست. ماژول‌های بازی از رجیستری استاتیک `src/games.generated.js` میان (ساخته‌شده با `scripts/generate-games.mjs`)، چون Wrangler با esbuild باندل می‌کنه و `import.meta.glob` نداره.
+**`index.js`** — All HTTP routing happens here. Game modules come from the static registry in `src/games.generated.js` (built by `scripts/generate-games.mjs`), because Wrangler bundles with esbuild and has no `import.meta.glob`. The script runs from the `[build]` hook in `wrangler.toml`, so every `wrangler dev`/`wrangler deploy` (raw invocations and the Deploy Button included) regenerates the registry before bundling; `npm run check:games` exits non-zero if the committed file is stale.
+**`index.js`** — تمام روتیگ HTTP اینجاست. ماژول‌های بازی از رجیستری استاتیک `src/games.generated.js` میان (ساخته‌شده با `scripts/generate-games.mjs`)، چون Wrangler با esbuild باندل می‌کنه و `import.meta.glob` نداره. اسکریپت از هوک `[build]` در `wrangler.toml` هم اجرا می‌شه، پس هر `wrangler dev`/`wrangler deploy` (مستقیم یا از Deploy Button) قبل از باندل رجیستری رو دوباره می‌سازه؛ `npm run check:games` اگه فایل کامیت‌شده کهنه باشه با خروج غیرصفر خطا می‌ده.
 
 **`auth.js`** — Stateless HMAC-signed tokens. No session DB needed.
 **`auth.js`** — توکن‌های HMAC بدون حالت. نیازی به دیتابیس سشن نیست.
 
-**`i18n.js`** — Every UI string lives here. Add a language by adding a new dict.
-**`i18n.js`** — همه رشته‌های UI اینجان. با اضافه کردن یه دیکشنری، زبان جدید اضافه کن.
-
-**`qr.js`** — Server-side QR SVG generation (no DOM needed).
-**`qr.js`** — تولید QR سمت سرور (بدون نیاز به DOM).
+**`qr.js`** — Thin wrapper over `uqr` that renders SVG on the server (no DOM needed, no hand-written QR maths).
+**`qr.js`** — پوشش نازکی روی `uqr` که سمت سرور SVG می‌سازه (بدون DOM و بدون پیاده‌سازی دستی QR).
 
 **`templates/`** — Server-rendered HTML. No client framework, no hydration.
 **`templates/`** — HTML رندر شده سمت سرور. بدون فریمورک کلاینت، بدون hydration.
@@ -245,15 +244,19 @@ Path Method Description توضیح
 
 🚢 Deploy Checklist / چک‌لیست دیپلوی
 
+□ `npm run check:bundle` passes — باندل بدون خطا ساخته می‌شه
 □ Repo pushed to GitHub (public) — ریپو روی گیت‌هاب پابلیک
 □ README.md badge updated with your repo URL — badge با آدرس ریپوی خودت
-□ public/fonts/ contains both .woff2 files — هر دو فایل فونت
-□ public/logo.svg replaced with your own (optional) — لوگوی خودت (اختیاری)
+□ public/fonts/ has both .woff2 files — هر دو فونت در public/fonts هست
+□ public/logo.svg, logo-mark.svg, favicon.svg replaced with your own (optional) — لوگوی خودت (اختیاری)
 □ Deploy Button clicked → env vars entered — دکمه دیپلوی + مقادیر
 □ Site reachable at *.workers.dev — سایت در دسترس
 □ Test /admin login works — تست لاگین ادمین
 □ Test message create + receive flow — تست ساخت و دریافت پیام
 □ (Optional) Custom domain added — دامنه اختصاصی (اختیاری)
+
+`check:bundle` runs `wrangler deploy --dry-run`, which proves the Worker bundles and wrangler.toml resolves — it does not catch runtime errors. `npm run deploy` runs it first (via `predeploy`), so a Worker that fails to bundle never ships.
+`check:bundle` دستور `wrangler deploy --dry-run` رو اجرا می‌کنه؛ ثابت می‌کنه ورکر باندل می‌شه و wrangler.toml درست خونده می‌شه — خطاهای زمان اجرا رو نمی‌گیره. `npm run deploy` اول همین رو اجرا می‌کنه (با `predeploy`)، پس ورکری که باندل نمی‌شه اصلاً منتشر نمی‌شه.
 
 ---
 

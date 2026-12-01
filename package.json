@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "games": "node scripts/generate-games.mjs",
+    "check:games": "node scripts/generate-games.mjs --check",
+    "check:bundle": "node scripts/generate-games.mjs && wrangler deploy --dry-run",
     "predev": "node scripts/generate-games.mjs",
     "dev": "wrangler dev",
-    "predeploy": "node scripts/generate-games.mjs",
+    "predeploy": "npm run check:bundle",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
@@ -27,5 +29,8 @@
         "description": "یک رشته تصادفی برای امضای توکن ادمین. با `openssl rand -hex 32` بساز."
       }
     }
+  },
+  "dependencies": {
+    "uqr": "^0.1.3"
   }
 }
