@@ -1,46 +1,37 @@
 # 🎮 GameParsi — by Argneshin
 
-A bilingual (فارسی/English) mini-games platform running on **Cloudflare Workers**.
+A bilingual (فارسی/English) mini-games platform on Cloudflare Workers.
 
-## 🕹 Games
-- 💬 **I Have a Message** / «یه پیام دارم» — Send a secret message to a friend with a personal link.
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
 
 ## ✨ Features
-- 🌐 Full RTL/LTR bilingual UI (Persian & English)
-- ⚡ Cloudflare Workers + KV (free tier friendly)
-- 🔗 Shareable link per message, no account needed
-- 🔒 Name verification before revealing the message
-- ⏳ Messages auto-expire after 30 days
-- 📱 Fully responsive & accessible
+- 🌐 Full RTL/LTR bilingual (Persian & English)
+- ⚡ Cloudflare Workers + KV (auto-provisioned)
+- 🎮 Modular game system (`Game/` folder — add your own!)
+- 🔗 QR code for share links
+- 🛡️ Full admin panel (report/delete messages)
+- 🔤 Self-hosted fonts (no Google dependency)
+- 📱 Responsive + accessible
 
-## 🚀 Deploy in 4 steps
+## 🚀 Deploy in 1 click
+Click the badge above. You'll be asked for:
+- **ADMIN_USER** — admin panel username
+- **ADMIN_PASS** — admin panel password
+- **PLATFORM_NAME** — your platform name (e.g. `GameParsi`)
+- **JWT_SECRET** — random string for admin session signing
 
-```bash
-# 1) Install
-npm install
+KV namespace is created automatically. No manual setup needed.
 
-# 2) Create KV namespace
-npx wrangler kv namespace create GAMEPARSI_KV
-#    → copy the printed id into wrangler.toml
-
-# 3) Set your BASE_URL in wrangler.toml
-#    e.g. BASE_URL = "https://gameparsi.your-subdomain.workers.dev"
-
-# 4) Deploy
-npx wrangler deploy
-```
-
-### Deploy to Cloudflare
-
-[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
+## 🎮 Adding a New Game
+1. Copy `Game/_template/` to `Game/your-game/`
+2. Edit `meta.json` (title, description, icon)
+3. Edit `index.js` (routes + handlers)
+4. Deploy — the game appears on the home page automatically.
 
 ## 🧱 Stack
-- Cloudflare Workers (runtime)
-- Cloudflare KV (storage)
-- Vanilla JS + HTML + CSS (no build step)
-
-## 🔐 Privacy
-Messages are stored for **30 days** and then deleted automatically. No tracking, no analytics.
+- Cloudflare Workers (runtime + KV + Static Assets)
+- Vanilla JS (no build step for the worker itself)
+- Self-hosted Vazirmatn + Inter fonts
 
 ## 📄 License
-MIT © Argneshin · Coded by AsliCode
+GPL-3.0 © Argneshin · Coded by AsliCode
