@@ -1,4 +1,4 @@
-```markdown
+
 <div align="center" dir="rtl">
 
 <img src="public/logo.svg" width="90" alt="لوگوی گیم‌پارسی">
