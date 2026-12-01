@@ -105,4 +105,32 @@ button:hover, .btn:hover { background:#fff; transform:translateY(-2px); }
 .copy-row { display:flex; gap:8px; margin-top:10px; }
 .copy-row button { margin-top:0; }
 .game-grid { display:grid; gap:14px; margin-top:22px; }
-.game-card { display:flex; align-items:center; gap:16px; padding:18px; background:#131313; border:1px solid var(--border); border-radius:16px; text-decoration
+.game-card { display:flex; align-items:center; gap:16px; padding:18px; background:#131313; border:1px solid var(--border); border-radius:16px; text-decoration:none; color:var(--white); }
+.game-card:hover { background:#1b1b1b; border-color:#555; }
+.game-icon { font-size:26px; width:50px; height:50px; display:grid; place-items:center; background:#1f1f1f; border-radius:12px; }
+.game-info { flex:1; text-align:start; }
+.game-info strong { display:block; font-size:14px; font-weight:800; }
+.game-info small { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<header class="site-header">
+  <a href="/?lang=${lang}" class="brand">
+    ${LOGO_SVG}
+    <span class="brand-text">
+      <strong>${escapeHtml(platformName)}</strong>
+      <small>Argneshin</small>
+    </span>
+  </a>
+  <a href="?lang=${other}" class="lang-switch">${isFa ? "English" : "فارسی"}</a>
+</header>
+
+<main class="container">${body}</main>
+
+<footer class="site-footer">© Argneshin · Coded by AsliCode</footer>
+</body>
+</html>`;
+}
