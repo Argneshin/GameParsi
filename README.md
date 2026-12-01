@@ -1,4 +1,4 @@
-```
+
 <div align="center">
 
 <img src="public/logo.svg" width="90" alt="GameParsi Logo">
@@ -202,4 +202,4 @@ Made with 🖤 for the Persian dev community
 🇮🇷 Persian Docs · 📁 Structure · 🚀 Deploy
 
 </div>
-```
+
