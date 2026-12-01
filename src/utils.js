@@ -7,10 +7,7 @@ export const json = (data, status = 200) =>
 export const html = (body, status = 200) =>
   new Response(body, {
     status,
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "cache-control": "public, max-age=0, must-revalidate"
-    }
+    headers: { "content-type": "text/html; charset=utf-8" }
   });
 
 export const normalizeName = (s = "") =>
@@ -25,20 +22,24 @@ export const escapeHtml = (s = "") =>
   }[c]));
 
 export function randomToken(len = 8) {
-  const alphabet = "abcdefghijkmnpqrstuvwxyz23456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(len));
-  let out = "";
-  for (let i = 0; i < len; i++) out += alphabet[bytes[i] % alphabet.length];
-  return out;
+  const a = "abcdefghijkmnpqrstuvwxyz23456789";
+  const b = crypto.getRandomValues(new Uint8Array(len));
+  let o = "";
+  for (let i = 0; i < len; i++) o += a[b[i] % a.length];
+  return o;
 }
 
 export const pickLang = (request, url) => {
   const q = url.searchParams.get("lang");
   if (q === "en" || q === "fa") return q;
-  const cookie = request.headers.get("cookie") || "";
-  const m = cookie.match(/(?:^|;\s*)lang=(fa|en)/);
+  const c = request.headers.get("cookie") || "";
+  const m = c.match(/(?:^|;\s*)lang=(fa|en)/);
   if (m) return m[1];
   const al = request.headers.get("accept-language") || "";
-  if (/^en/i.test(al)) return "en";
-  return "fa";
+  return /^en/i.test(al) ? "en" : "fa";
+};
+
+export const getBaseUrl = (request) => {
+  const u = new URL(request.url);
+  return u.origin;
 };
