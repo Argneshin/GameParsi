@@ -9,7 +9,7 @@
 
 ساخته شده با ❤️ توسط **Argneshin** · کدنویسی **AsliCode**
 
-[![وب‌سایت](https://img.shields.io/badge/🌐_Live_Site-gameparsi.workers.dev-ff4545?style=for-the-badge)](https://gameparsi.workers.dev)
+[![وب‌سایت](https://img.shields.io/badge/🌐_Live_Site-gameparsi.r.rrast.ir-ff4545?style=for-the-badge)](https://gameparsi.r.rrast.ir)
 [![English Docs](https://img.shields.io/badge/🇬🇧_English_Docs-README.md-2ea44f?style=for-the-badge)](README.md)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
