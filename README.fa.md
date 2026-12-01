@@ -14,6 +14,8 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
 
+**نسخه:** `v2.0.0` · **تاریخ انتشار:** ۲۰۲۵-۱۲-۰۱
+
 </div>
 
 ---

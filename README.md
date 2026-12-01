@@ -14,6 +14,8 @@ Built with ❤️ by **Argneshin** · Coded by **AsliCode**
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
 
+**Version:** `v2.0.0` · **Released:** 2025-12-01
+
 </div>
 
 ---

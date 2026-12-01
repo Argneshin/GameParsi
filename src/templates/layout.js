@@ -20,6 +20,7 @@ export function layout({ lang, title, body, platformName = "GameParsi" }) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>${escapeHtml(title)} — ${escapeHtml(platformName)}</title>
 <link rel="preload" href="/fonts/Vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +41,7 @@ export function layout({ lang, title, body, platformName = "GameParsi" }) {
   color-scheme: dark;
   --bg: #080808; --panel: #151515; --border: #303030;
   --muted: #929292; --red: #ff4545; --white: #f5f5f5;
-  --font: ${isFa ? "'Vazirmatn'" : "'Inter'"}, system-ui, sans-serif;
+  --font: ${isFa ? "'Vazirmatn'" : "'Inter'"}, 'Tahoma', 'Arial', system-ui, sans-serif;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body {

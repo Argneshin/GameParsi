@@ -1,6 +1,8 @@
 
 # 📁 Project Structure / ساختار پروژه
 
+**Version:** v2.0.0 — see [CHANGELOG.md](CHANGELOG.md)
+
 > Full tree with **English** and **فارسی** annotations for every file.
 > درخت کامل با توضیح **انگلیسی** و **فارسی** برای هر فایل.
 
