@@ -84,7 +84,7 @@ cp -r Game/_template Game/my-game
 npm run deploy
 ```
 
-صفحه اصلی خودکار بازی‌های جدید رو با import.meta.glob کشف می‌کنه. نیازی به تغییر src/index.js نیست.
+صفحه اصلی خودکار بازی‌های جدید رو کشف می‌کنه: دستور `npm run deploy` (و `npm run dev`) فایل `src/games.generated.js` رو دوباره می‌سازه — یه رجیستری استاتیک که esbuild داخل Wrangler می‌تونه باندلش کنه. نیازی به تغییر `src/index.js` نیست.
 
 قرارداد ماژول بازی
 

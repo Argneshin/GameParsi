@@ -22,6 +22,9 @@ gameparsi/
 ├── 📄 .dev.vars.example            # ENV template — قالب متغیرهای محیطی
 ├── 📄 .gitignore                   # Git ignore list — لیست نادیده‌گیری گیت
 │
+├── 📁 scripts/                     # BUILD HELPERS — اسکریپت‌های ساخت
+│   └── 📄 generate-games.mjs       # Builds src/games.generated.js — رجیستری بازی‌ها رو می‌سازه
+│
 ├── 📁 public/                      # STATIC ASSETS — فایل‌های استاتیک
 │   ├── 📄 logo.svg                 # App logo — لوگوی برنامه
 │   ├── 📄 favicon.ico              # Browser icon — آیکون مرورگر
@@ -34,6 +37,8 @@ gameparsi/
 │   ├── 📄 index.js                 # Main router — روتر اصلی
 │   │                               #   Routes: /, /admin, /game/, /api/
 │   │                               #   مسیرها: /, /admin, /game/, /api/
+│   │
+│   ├── 📄 games.generated.js       # Static game registry (generated) — رجیستری استاتیک بازی‌ها (خودکار)
 │   │
 │   ├── 📄 auth.js                  # Admin JWT auth — احراز هویت ادمین
 │   │                               #   HMAC signing, verify, login, logout
@@ -96,8 +101,8 @@ gameparsi/
 | **EN** | The main Worker logic. Only the router (`index.js`) is the entry point. |
 | **FA** | منطق اصلی ورکر. فقط روتر (`index.js`) نقطه وروده. |
 
-**`index.js`** — All HTTP routing happens here. Game modules are loaded via `import.meta.glob`.
-**`index.js`** — تمام روتیگ HTTP اینجاست. ماژول‌های بازی با `import.meta.glob` لود می‌شن.
+**`index.js`** — All HTTP routing happens here. Game modules come from the static registry in `src/games.generated.js` (built by `scripts/generate-games.mjs`), because Wrangler bundles with esbuild and has no `import.meta.glob`.
+**`index.js`** — تمام روتیگ HTTP اینجاست. ماژول‌های بازی از رجیستری استاتیک `src/games.generated.js` میان (ساخته‌شده با `scripts/generate-games.mjs`)، چون Wrangler با esbuild باندل می‌کنه و `import.meta.glob` نداره.
 
 **`auth.js`** — Stateless HMAC-signed tokens. No session DB needed.
 **`auth.js`** — توکن‌های HMAC بدون حالت. نیازی به دیتابیس سشن نیست.

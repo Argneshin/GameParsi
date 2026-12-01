@@ -84,7 +84,7 @@ cp -r Game/_template Game/my-game
 npm run deploy
 ```
 
-The home page auto-discovers new games via import.meta.glob. No changes to src/index.js needed.
+The home page auto-discovers new games: `npm run deploy` (and `npm run dev`) regenerates `src/games.generated.js`, a static registry that Wrangler's esbuild bundler can actually resolve and bundle. No changes to `src/index.js` needed.
 
 Game module contract
 

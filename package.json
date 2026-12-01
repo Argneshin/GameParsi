@@ -3,7 +3,10 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "games": "node scripts/generate-games.mjs",
+    "predev": "node scripts/generate-games.mjs",
     "dev": "wrangler dev",
+    "predeploy": "node scripts/generate-games.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

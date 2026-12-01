@@ -3,19 +3,12 @@ import { verifyAdmin, handleLogin, handleLogout } from "./auth.js";
 import { homePage } from "./templates/home.js";
 import { adminPage } from "./templates/admin.js";
 import { layout } from "./templates/layout.js";
-
-// بارگذاری داینامیک بازی‌ها از پوشه Game/
-const gameModules = import.meta.glob("../Game/*/index.js", { eager: true });
-const gameMetas = import.meta.glob("../Game/*/meta.json", { eager: true });
+// رجیستری استاتیک بازی‌ها — ساخته‌شده از پوشه Game/ توسط scripts/generate-games.mjs
+// (Wrangler با esbuild باندل می‌کنه و import.meta.glob مخصوص Vite است)
+import { games } from "./games.generated.js";
 
 function getGames() {
-  const games = [];
-  for (const [path, meta] of Object.entries(gameMetas)) {
-    const name = path.match(/Game\/([^/]+)\//)[1];
-    if (name === "_template") continue;
-    games.push({ name, ...meta.default });
-  }
-  return games;
+  return games.map(({ name, meta }) => ({ name, ...meta }));
 }
 
 export default {
@@ -55,9 +48,9 @@ export default {
     if (gameMatch) {
       const gameName = gameMatch[1];
       const subPath = gameMatch[2] || "/";
-      const mod = gameModules[`../Game/${gameName}/index.js`];
-      if (!mod) return html(homePage(lang, getGames(), env), 404);
-      return mod.default.fetch(request, env, ctx, { subPath, lang, base });
+      const game = games.find((g) => g.name === gameName);
+      if (!game) return html(homePage(lang, getGames(), env), 404);
+      return game.module.fetch(request, env, ctx, { subPath, lang, base });
     }
 
     // ===== پنل ادمین =====
