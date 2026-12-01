@@ -1,4 +1,4 @@
-```markdown
+```
 <div align="center">
 
 <img src="public/logo.svg" width="90" alt="GameParsi Logo">
