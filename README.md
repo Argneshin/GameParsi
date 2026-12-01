@@ -1,37 +1,50 @@
-# 🎮 GameParsi — by Argneshin
+<div align="center">
 
-A bilingual (فارسی/English) mini-games platform on Cloudflare Workers.
+<img src="public/logo.svg" width="90" alt="GameParsi Logo">
+
+# 🎮 GameParsi
+
+**A bilingual mini-games platform on Cloudflare Workers**
+
+Built with ❤️ by **Argneshin** · Coded by **AsliCode**
+
+[![Website](https://img.shields.io/badge/🌐_Live_Site-gameparsi.workers.dev-ff4545?style=for-the-badge)](https://gameparsi.workers.dev)
+[![Persian](https://img.shields.io/badge/🇮🇷_مستندات_فارسی-README.fa.md-2ea44f?style=for-the-badge)](README.fa.md)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
 
+</div>
+
+---
+
 ## ✨ Features
-- 🌐 Full RTL/LTR bilingual (Persian & English)
-- ⚡ Cloudflare Workers + KV (auto-provisioned)
-- 🎮 Modular game system (`Game/` folder — add your own!)
-- 🔗 QR code for share links
-- 🛡️ Full admin panel (report/delete messages)
-- 🔤 Self-hosted fonts (no Google dependency)
-- 📱 Responsive + accessible
 
-## 🚀 Deploy in 1 click
-Click the badge above. You'll be asked for:
-- **ADMIN_USER** — admin panel username
-- **ADMIN_PASS** — admin panel password
-- **PLATFORM_NAME** — your platform name (e.g. `GameParsi`)
-- **JWT_SECRET** — random string for admin session signing
+| Feature | Description |
+|---------|-------------|
+| 🌐 **Bilingual** | Full RTL/LTR support — Persian & English |
+| ⚡ **Cloudflare Workers** | Runs on the edge, globally distributed |
+| 🗄️ **Auto KV** | KV namespace created automatically on deploy |
+| 🎮 **Modular Games** | Add a new game = drop a folder in `Game/` |
+| 🔗 **QR Sharing** | Every share link gets a scannable QR code |
+| 🛡️ **Admin Panel** | Login-protected panel to view/delete messages |
+| 🔤 **Self-hosted Fonts** | Vazirmatn + Inter, zero Google requests |
+| 📱 **Responsive** | Mobile-first, accessible, dark theme |
+| ⏳ **Auto-expiry** | Messages deleted after 30 days |
+| 🔒 **Privacy-first** | No tracking, no analytics, no accounts |
 
-KV namespace is created automatically. No manual setup needed.
+---
 
-## 🎮 Adding a New Game
-1. Copy `Game/_template/` to `Game/your-game/`
-2. Edit `meta.json` (title, description, icon)
-3. Edit `index.js` (routes + handlers)
-4. Deploy — the game appears on the home page automatically.
+## 🚀 Deploy in One Click
 
-## 🧱 Stack
-- Cloudflare Workers (runtime + KV + Static Assets)
-- Vanilla JS (no build step for the worker itself)
-- Self-hosted Vazirmatn + Inter fonts
+Click the badge above. Cloudflare will ask for:
 
-## 📄 License
-GPL-3.0 © Argneshin · Coded by AsliCode
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `ADMIN_USER` | Admin panel username | `admin` |
+| `ADMIN_PASS` | Admin panel password (strong!) | `my-S3cret-Pass!` |
+| `PLATFORM_NAME` | Your platform name | `GameParsi` |
+| `JWT_SECRET` | Random hex for session signing | `openssl rand -hex 32` |
+
+**KV namespace is created automatically.** No manual setup needed.
+
+After deploy, your site lives at:
