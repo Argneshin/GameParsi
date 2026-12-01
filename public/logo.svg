@@ -1,61 +1,120 @@
-<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background rounded square -->
-  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
-
-  <!-- Xbox-style controller silhouette -->
-  <g transform="translate(14, 28)">
-    <!-- Left grip -->
-    <path d="M14 10
-             C 4 10, 0 20, 2 34
-             C 4 48, 10 58, 18 58
-             C 26 58, 28 48, 30 40
-             C 32 34, 34 28, 34 24
-             C 34 14, 24 10, 14 10 Z"
-          fill="white" fill-opacity="0.92"/>
-    <!-- Right grip (mirror) -->
-    <path d="M86 10
-             C 96 10, 100 20, 98 34
-             C 96 48, 90 58, 82 58
-             C 74 58, 72 48, 70 40
-             C 68 34, 66 28, 66 24
-             C 66 14, 76 10, 86 10 Z"
-          fill="white" fill-opacity="0.92"/>
-    <!-- Center body -->
-    <path d="M34 24
-             C 40 14, 60 14, 66 24
-             C 68 30, 66 38, 60 44
-             C 54 48, 46 48, 40 44
-             C 34 38, 32 30, 34 24 Z"
-          fill="white" fill-opacity="0.92"/>
-    <!-- Cutout to carve "GP" letters inside the body -->
-    <g fill="#5a0808">
-      <!-- G -->
-      <path d="M42 26
-               C 44 22, 52 22, 52 28
-               L 48 28
-               C 48 26, 45 26, 45 30
-               C 45 34, 48 34, 48 32
-               L 48 31 L 45 31 L 45 29 L 52 29
-               L 52 34 C 52 38, 42 38, 42 30 Z"/>
-      <!-- P -->
-      <path d="M54 22 L60 22
-               C 63 22, 63 28, 60 28
-               L 57 28 L 57 36 L 54 36 Z
-               M57 24 L57 26 L60 26 C 61 26, 61 24, 60 24 Z"/>
-    </g>
-  </g>
-
-  <!-- Small "GR" hint under controller (brand) -->
-  <text x="64" y="118"
-        font-family="Inter, Vazirmatn, system-ui, sans-serif"
-        font-size="10" font-weight="800"
-        letter-spacing="4" text-anchor="middle"
-        fill="white" fill-opacity="0.7">GP · GR</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="GameParsi">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ff4545"/>
+    <!-- پس‌زمینه گرادیان قرمز سایت -->
+    <linearGradient id="gp-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5555"/>
+      <stop offset="0.55" stop-color="#c02828"/>
       <stop offset="1" stop-color="#5a0808"/>
     </linearGradient>
+
+    <!-- هایلایت شیشه‌ای بالا -->
+    <linearGradient id="gp-gloss" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- سایه داخلی -->
+    <filter id="gp-inset" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feOffset in="blur" dx="0" dy="2" result="offset"/>
+      <feComposite in="SourceAlpha" in2="offset" operator="out" result="inner"/>
+      <feColorMatrix in="inner" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.35 0" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" mode="multiply"/>
+    </filter>
+
+    <!-- ماسک برای حروف GP -->
+    <mask id="gp-mask">
+      <rect width="256" height="256" fill="white"/>
+      <g fill="black">
+        <!-- G -->
+        <path d="M104 118
+                 c 0 -14, 10 -24, 24 -24
+                 c 14 0, 24 10, 24 24
+                 c 0 12, -8 22, -20 23
+                 l 0 -12
+                 c 6 -1, 8 -5, 8 -11
+                 c 0 -7, -5 -12, -12 -12
+                 c -7 0, -12 5, -12 12
+                 l 0 12
+                 l 12 0
+                 l 0 12
+                 l -24 0
+                 z"/>
+        <!-- P -->
+        <path d="M156 96
+                 l 14 0
+                 c 12 0, 20 8, 20 19
+                 c 0 11, -8 19, -20 19
+                 l -2 0
+                 l 0 14
+                 l -12 0
+                 z
+                 M168 108
+                 l 0 14
+                 l 2 0
+                 c 5 0, 8 -3, 8 -7
+                 c 0 -4, -3 -7, -8 -7
+                 z"/>
+      </g>
+    </mask>
   </defs>
+
+  <!-- بدنه گرد -->
+  <rect width="256" height="256" rx="56" fill="url(#gp-bg)"/>
+  <rect width="256" height="256" rx="56" fill="url(#gp-gloss)"/>
+
+  <!-- دسته Xbox -->
+  <g filter="url(#gp-inset)" mask="url(#gp-mask)">
+    <!-- گریپ چپ -->
+    <path d="M58 92
+             C 34 92, 22 108, 24 138
+             C 26 170, 40 194, 58 194
+             C 76 194, 82 172, 88 152
+             C 92 138, 96 124, 98 114
+             C 100 100, 84 92, 58 92 Z"
+          fill="#ffffff"/>
+
+    <!-- گریپ راست (mirror) -->
+    <path d="M198 92
+             C 222 92, 234 108, 232 138
+             C 230 170, 216 194, 198 194
+             C 180 194, 174 172, 168 152
+             C 164 138, 160 124, 158 114
+             C 156 100, 172 92, 198 92 Z"
+          fill="#ffffff"/>
+
+    <!-- بدنه مرکزی -->
+    <path d="M98 110
+             C 108 92, 148 92, 158 110
+             C 164 122, 160 138, 148 150
+             C 136 158, 120 158, 108 150
+             C 96 138, 92 122, 98 110 Z"
+          fill="#ffffff"/>
+
+    <!-- جزئیات: شیار بالا -->
+    <rect x="112" y="96" width="32" height="4" rx="2" fill="#5a0808" opacity="0.18"/>
+  </g>
+
+  <!-- دکمه‌های کوچیک روی گریپ‌ها -->
+  <g fill="#5a0808" opacity="0.9">
+    <!-- دکمه A (راست) -->
+    <circle cx="206" cy="126" r="5"/>
+    <!-- دکمه B (راست) -->
+    <circle cx="222" cy="138" r="5"/>
+    <!-- دکمه X (چپ) -->
+    <circle cx="50" cy="126" r="5"/>
+    <!-- دکمه Y (چپ) -->
+    <circle cx="34" cy="138" r="5"/>
+  </g>
+
+  <!-- برند زیرنویس -->
+  <text x="128" y="234"
+        font-family="Inter, Vazirmatn, system-ui, sans-serif"
+        font-size="13" font-weight="800"
+        letter-spacing="6" text-anchor="middle"
+        fill="#ffffff" fill-opacity="0.72">GAMEPARSI</text>
 </svg>
