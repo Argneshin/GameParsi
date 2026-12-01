@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="یک پیام مهم برای تو!">
+<title>یه پیام مهم برای تو!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #080808;
+    --panel: #151515;
+    --border: #303030;
+    --muted: #929292;
+    --red: #ff4545;
+    --white: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background: #8b0000;
+    opacity: .18;
+    top: -130px;
+    right: -100px;
+}
+
+body::after {
+    background: #555;
+    opacity: .12;
+    bottom: -120px;
+    left: -100px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 25px;
+    background: rgba(20,20,20,.96);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 80px #000;
+}
+
+.logo {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: clamp(20px, 5vw, 25px);
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 27px;
+    line-height: 2.2;
+}
+
+input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    outline: none;
+    background: #101010;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+input:focus {
+    border-color: #999;
+    box-shadow: 0 0 0 3px #ffffff12;
+}
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 13px;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #eee;
+    color: #080808;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+}
+
+.secondary {
+    background: #242424;
+    color: white;
+    border-color: #393939;
+}
+
+.secondary:hover {
+    background: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.stage {
+    animation: appear .45s ease both;
+}
+
+.message {
+    padding: 23px 15px;
+    background: #101010;
+    border: 1px solid #333;
+    border-radius: 15px;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.message h2 {
+    color: var(--red);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 2;
+}
+
+.message p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 2.5;
+    margin-top: 10px;
+}
+
+.message .highlight {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.signature {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #292929;
+    color: #777;
+    font-size: 12px;
+}
+
+.error {
+    min-height: 22px;
+    margin-top: 10px;
+    color: #ff6969;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 28px 18px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section id="step1" class="stage">
+        <div class="logo" aria-hidden="true">🖤</div>
+
+        <h1>یه سؤال مهم!</h1>
+
+        <p class="description">
+            قبل از اینکه وارد بشی، اول باید بدونیم با کی طرفیم!
+        </p>
+
+        <form id="nameForm" novalidate>
+            <input
+                type="text"
+                id="username"
+                placeholder="اسمت رو وارد کن..."
+                maxlength="40"
+                minlength="1"
+                autocomplete="off"
+                aria-label="نام کاربر"
+                aria-describedby="error1"
+                required
+            >
+
+            <button type="submit">ادامه بده ←</button>
+            <p id="error1" class="error" role="alert" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <section id="step2" class="stage hidden">
+        <div class="logo" aria-hidden="true">🤨</div>
+
+        <h1>یه لحظه صبر کن!</h1>
+
+        <p class="description">
+            مطمئنی که تو
+            <strong id="confirmName" style="color:white"></strong>
+            هستی؟
+            <br>
+            خوب فکر کن، این سؤال خیلی مهمه!
+        </p>
+
+        <button type="button" id="yesButton">آره، خودمم!</button>
+        <button type="button" class="secondary" id="noButton">
+            نه، اشتباه شده!
+        </button>
+    </section>
+
+    <section id="step3" class="stage hidden" aria-live="polite">
+        <div class="logo" aria-hidden="true">💀</div>
+
+        <h1>خب، پس گوش کن!</h1>
+
+        <div class="message">
+            <h2 id="resultName"></h2>
+
+            <p>
+                فرستنده میگه تو خیلی کونی هستی،
+                <br>
+                خیلی خیلی کونی هستی!
+            </p>
+
+            <p class="highlight">اینم بمونه یادگار!</p>
+        </div>
+
+        <div class="signature">
+            یک پیام کاملاً مهم از طرف فرستنده :)
+        </div>
+
+        <button type="button" class="secondary" id="restartButton">
+            دوباره از اول
+        </button>
+    </section>
+
+</main>
+
+<script>
+(() => {
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+
+    const form = $("nameForm");
+    const username = $("username");
+
+    const steps = [
+        $("step1"),
+        $("step2"),
+        $("step3")
+    ];
+
+    let savedName = "";
+
+    function showStep(index) {
+        steps.forEach((step, i) => {
+            step.classList.toggle("hidden", i !== index);
+
+            if (i === index) {
+                // Restart entrance animation
+                step.classList.remove("stage");
+                void step.offsetWidth;
+                step.classList.add("stage");
+            }
+        });
+    }
+
+    function normalizeName(value) {
+        return value
+            .normalize("NFC")
+            .replace(/\s+/gu, " ")
+            .trim();
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = normalizeName(username.value);
+
+        if (!name) {
+            $("error1").textContent = "اول اسمت رو وارد کن!";
+            username.focus();
+            return;
+        }
+
+        if (name.length > 40) {
+            $("error1").textContent = "اسم نباید بیشتر از ۴۰ کاراکتر باشه!";
+            username.focus();
+            return;
+        }
+
+        savedName = name;
+        $("error1").textContent = "";
+
+        $("confirmName").textContent = savedName;
+
+        showStep(1);
+    });
+
+    $("yesButton").addEventListener("click", () => {
+        if (!savedName) {
+            showStep(0);
+            return;
+        }
+
+        $("resultName").textContent = savedName + " عزیز،";
+
+        showStep(2);
+    });
+
+    $("noButton").addEventListener("click", () => {
+        savedName = "";
+        username.value = "";
+        $("error1").textContent = "";
+
+        showStep(0);
+        username.focus();
+    });
+
+    $("restartButton").addEventListener("click", () => {
+        savedName = "";
+        username.value = "";
+        $("error1").textContent = "";
+
+        showStep(0);
+        username.focus();
+    });
+
+})();
+</script>
+
+</body>
+</html>
