@@ -6,12 +6,16 @@
 // scans Game/ and writes explicit `import` statements, which esbuild can bundle.
 //
 // It runs automatically before `npm run dev` and `npm run deploy` (npm "pre"
-// scripts), so dropping a folder into Game/ still just works.
+// scripts) and through the `[build]` hook in wrangler.toml, so every
+// `wrangler dev`/`wrangler deploy` regenerates the registry — including the
+// Cloudflare Deploy Button path. `--check` verifies without writing and exits
+// non-zero when the committed file is stale (use it in CI).
 
 import { readdir, readFile, writeFile, access } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const check = process.argv.includes("--check");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const gameDir = join(root, "Game");
 const outFile = join(root, "src", "games.generated.js");
@@ -102,11 +106,24 @@ try {
   // first run
 }
 
-if (current !== out) {
-  await writeFile(outFile, out, "utf8");
-  console.log(`games: wrote src/games.generated.js (${games.length} game${games.length === 1 ? "" : "s"})`);
-} else {
-  console.log(`games: src/games.generated.js is up to date (${games.length} game${games.length === 1 ? "" : "s"})`);
-}
+if (current !== out && check) {
+  const registered = [...(current ?? "").matchAll(/^import game\d+ from "\.\.\/Game\/(.+)\/index\.js";$/gm)]
+    .map((m) => m[1]);
+  const missing = games.map((g) => g.name).filter((n) => !registered.includes(n));
+  const gone = registered.filter((n) => !games.some((g) => g.name === n));
 
-for (const w of warnings) console.warn(`games: warning — ${w}`);
+  console.error("games: src/games.generated.js is out of date — the deploy would ship the wrong game list.");
+  if (missing.length) console.error(`games: not in the registry yet: ${missing.join(", ")}`);
+  if (gone.length) console.error(`games: in the registry but no longer valid: ${gone.join(", ")}`);
+  console.error("games: run `npm run games` and commit the result.");
+  for (const w of warnings) console.error(`games: warning — ${w}`);
+  process.exitCode = 1;
+} else {
+  if (current !== out) {
+    await writeFile(outFile, out, "utf8");
+    console.log(`games: wrote src/games.generated.js (${games.length} game${games.length === 1 ? "" : "s"})`);
+  } else {
+    console.log(`games: src/games.generated.js is up to date (${games.length} game${games.length === 1 ? "" : "s"})`);
+  }
+  for (const w of warnings) console.warn(`games: warning — ${w}`);
+}
