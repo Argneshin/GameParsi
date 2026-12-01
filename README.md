@@ -9,7 +9,7 @@
 
 Built with ❤️ by **Argneshin** · Coded by **AsliCode**
 
-[![Website](https://img.shields.io/badge/🌐_Live_Site-gameparsi.workers.dev-ff4545?style=for-the-badge)](https://gameparsi.workers.dev)
+[![Website](https://img.shields.io/badge/🌐_Live_Site-gameparsi.r.rrast.ir-ff4545?style=for-the-badge)](https://gameparsi.r.rrast.ir)
 [![Persian Docs](https://img.shields.io/badge/🇮🇷_Persian_Docs-README.fa.md-2ea44f?style=for-the-badge)](README.fa.md)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
