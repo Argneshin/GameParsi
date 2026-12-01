@@ -8,5 +8,21 @@
   },
   "devDependencies": {
     "wrangler": "^3.90.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_USER": {
+        "description": "نام کاربری برای پنل مدیریت. مثال: admin"
+      },
+      "ADMIN_PASS": {
+        "description": "رمز عبور پنل مدیریت. یک رمز قوی انتخاب کن."
+      },
+      "PLATFORM_NAME": {
+        "description": "اسم پلتفرم شما (مثلاً: GameParsi یا هر چیز دیگه)"
+      },
+      "JWT_SECRET": {
+        "description": "یک رشته تصادفی برای امضای توکن ادمین. با `openssl rand -hex 32` بساز."
+      }
+    }
   }
 }
