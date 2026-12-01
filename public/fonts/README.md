@@ -7,10 +7,11 @@
 | `Vazirmatn-variable.woff2` | Vazirmatn | Persian (RTL) UI |
 | `Inter-variable.woff2` | Inter | English (LTR) UI |
 
-**Neither binary is committed to this repository** — they are large binary
-assets that must be downloaded once before deploying. Until they are added,
-the UI falls back to `Tahoma`, `Arial`, `system-ui` (see `--font` in
-`src/templates/layout.js`).
+**Both binaries are committed to this repository** — Vazirmatn v33.003
+(`Vazirmatn[wght].woff2`) and Inter Variable (`InterVariable.woff2`), so a
+fresh clone deploys with the real fonts and the preload links do not 404.
+They are ~109 KB and ~344 KB. If they are ever removed, the UI falls back to
+`Tahoma`, `Arial`, `system-ui` (see `--font` in `src/templates/layout.js`).
 
 ## Download / دانلود
 
@@ -24,7 +25,10 @@ the UI falls back to `Tahoma`, `Arial`, `system-ui` (see `--font` in
 
 Both are licensed under the SIL Open Font License 1.1 (OFL).
 
-## Install / نصب
+## Refresh / بازآوری
+
+Only needed when upgrading the font versions — the committed files already
+work as-is:
 
 ```bash
 # from the repository root
@@ -35,7 +39,8 @@ ls -l public/fonts/*.woff2   # expect two non-empty files
 ```
 
 Then `npm run deploy`. `wrangler.toml` serves `public/` as static assets, so no
-extra configuration is needed.
+extra configuration is needed — the fonts are served at `/fonts/*.woff2`.
 
 > Deploy checklist item: **both `.woff2` files must exist here before deploying**
-> otherwise the preload links 404 and the UI uses the fallback font stack.
+> (they are committed, so a normal clone already satisfies this) otherwise the
+> preload links 404 and the UI uses the fallback font stack.
