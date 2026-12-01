@@ -1,7 +1,57 @@
 <svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background rounded square -->
   <rect width="128" height="128" rx="30" fill="url(#bg)"/>
-  <path d="M40 88L64 38L88 88H73L64 70L55 88H40Z" fill="white" fill-opacity="0.95"/>
-  <circle cx="64" cy="30" r="6" fill="white"/>
+
+  <!-- Xbox-style controller silhouette -->
+  <g transform="translate(14, 28)">
+    <!-- Left grip -->
+    <path d="M14 10
+             C 4 10, 0 20, 2 34
+             C 4 48, 10 58, 18 58
+             C 26 58, 28 48, 30 40
+             C 32 34, 34 28, 34 24
+             C 34 14, 24 10, 14 10 Z"
+          fill="white" fill-opacity="0.92"/>
+    <!-- Right grip (mirror) -->
+    <path d="M86 10
+             C 96 10, 100 20, 98 34
+             C 96 48, 90 58, 82 58
+             C 74 58, 72 48, 70 40
+             C 68 34, 66 28, 66 24
+             C 66 14, 76 10, 86 10 Z"
+          fill="white" fill-opacity="0.92"/>
+    <!-- Center body -->
+    <path d="M34 24
+             C 40 14, 60 14, 66 24
+             C 68 30, 66 38, 60 44
+             C 54 48, 46 48, 40 44
+             C 34 38, 32 30, 34 24 Z"
+          fill="white" fill-opacity="0.92"/>
+    <!-- Cutout to carve "GP" letters inside the body -->
+    <g fill="#5a0808">
+      <!-- G -->
+      <path d="M42 26
+               C 44 22, 52 22, 52 28
+               L 48 28
+               C 48 26, 45 26, 45 30
+               C 45 34, 48 34, 48 32
+               L 48 31 L 45 31 L 45 29 L 52 29
+               L 52 34 C 52 38, 42 38, 42 30 Z"/>
+      <!-- P -->
+      <path d="M54 22 L60 22
+               C 63 22, 63 28, 60 28
+               L 57 28 L 57 36 L 54 36 Z
+               M57 24 L57 26 L60 26 C 61 26, 61 24, 60 24 Z"/>
+    </g>
+  </g>
+
+  <!-- Small "GR" hint under controller (brand) -->
+  <text x="64" y="118"
+        font-family="Inter, Vazirmatn, system-ui, sans-serif"
+        font-size="10" font-weight="800"
+        letter-spacing="4" text-anchor="middle"
+        fill="white" fill-opacity="0.7">GP · GR</text>
+
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
       <stop stop-color="#ff4545"/>
