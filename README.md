@@ -1,3 +1,4 @@
+```markdown
 <div align="center">
 
 <img src="public/logo.svg" width="90" alt="GameParsi Logo">
@@ -9,7 +10,7 @@
 Built with ❤️ by **Argneshin** · Coded by **AsliCode**
 
 [![Website](https://img.shields.io/badge/🌐_Live_Site-gameparsi.workers.dev-ff4545?style=for-the-badge)](https://gameparsi.workers.dev)
-[![Persian](https://img.shields.io/badge/🇮🇷_مستندات_فارسی-README.fa.md-2ea44f?style=for-the-badge)](README.fa.md)
+[![Persian Docs](https://img.shields.io/badge/🇮🇷_Persian_Docs-README.fa.md-2ea44f?style=for-the-badge)](README.fa.md)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_USERNAME/gameparsi)
 
@@ -48,3 +49,157 @@ Click the badge above. Cloudflare will ask for:
 **KV namespace is created automatically.** No manual setup needed.
 
 After deploy, your site lives at:
+```
+
+https://<your-worker-name>.<your-subdomain>.workers.dev
+
+```
+
+### 🌍 Custom Domain (optional)
+
+After deployment:
+1. Go to **Cloudflare Dashboard → Workers & Pages → your-worker**
+2. **Settings → Domains & Routes → Add Custom Domain**
+3. Point your domain's DNS to Cloudflare
+
+The app auto-detects the request origin — no `BASE_URL` config needed.
+
+---
+
+## 🎮 Adding a New Game
+
+```bash
+# 1. Copy the template
+cp -r Game/_template Game/my-game
+
+# 2. Edit metadata
+#    Game/my-game/meta.json  → title, description, icon
+
+# 3. Write your game logic
+#    Game/my-game/index.js   → export default { fetch() {} }
+
+# 4. Deploy — that's it!
+npm run deploy
+```
+
+The home page auto-discovers new games via import.meta.glob. No changes to src/index.js needed.
+
+Game module contract
+
+```js
+// Game/my-game/index.js
+export default {
+  async fetch(request, env, ctx, { subPath, lang, base }) {
+    // subPath  → path after /game/my-game (e.g. "/api/foo")
+    // lang     → "fa" | "en"
+    // base     → full origin URL
+    return new Response("Hello!");
+  }
+};
+```
+
+---
+
+🛠️ Local Development
+
+```bash
+# Install
+npm install
+
+# Copy env template
+cp .dev.vars.example .dev.vars
+# then edit .dev.vars with your values
+
+# Create a local KV namespace (for dev)
+npx wrangler kv namespace create GAMEPARSI_KV --preview
+
+# Run
+npm run dev
+# → http://localhost:8787
+```
+
+---
+
+📁 Project Structure
+
+See STRUCTURE.md for the full tree.
+
+```
+gameparsi/
+├── Game/                    ← 🎮 Game modules (add yours here!)
+│   ├── _template/           ← 📋 Copy this for new games
+│   └── message/             ← 💬 "I Have a Message" game
+├── public/                  ← 📦 Static assets
+│   ├── logo.svg
+│   └── fonts/
+├── src/                     ← ⚙️ Worker core
+│   ├── index.js             ← Router
+│   ├── auth.js              ← Admin JWT
+│   ├── i18n.js              ← Translations
+│   ├── qr.js                ← QR generator
+│   ├── utils.js
+│   └── templates/
+├── wrangler.toml
+├── package.json
+└── README.md
+```
+
+---
+
+🧱 Stack
+
+· Runtime: Cloudflare Workers (V8 isolates)
+· Storage: Cloudflare KV (auto-provisioned)
+· Assets: Cloudflare Workers Static Assets
+· Frontend: Vanilla JS + HTML + CSS (no build step)
+· Fonts: Vazirmatn & Inter (self-hosted, variable)
+
+---
+
+🔐 Security
+
+· Admin sessions use HMAC-signed tokens (stateless, no DB)
+· Cookies are HttpOnly + SameSite=Strict
+· Message links use 8-char random tokens (62^8 ≈ 218 trillion combos)
+· Name verification prevents unauthorized reads
+· Messages auto-expire after 30 days
+
+---
+
+📊 Rate Limits (Free Tier)
+
+Resource Free Limit This Project
+Worker requests 100k/day Usually < 1k
+KV reads 100k/day 2 per message view
+KV writes 1k/day 1 per message created
+KV storage 1 GB ~1 KB per message
+
+Plenty for personal use. Upgrade only if you go viral 😄
+
+---
+
+🤝 Contributing
+
+1. Fork the repo
+2. Create a game in Game/your-game/
+3. Test locally: npm run dev
+4. Open a PR
+
+Game ideas welcome: Truth or Dare, Would You Rather, Secret Santa, Rate My Day, etc.
+
+---
+
+📄 License
+
+GPL-3.0 © Argneshin · Coded by AsliCode
+
+---
+
+<div align="center">
+
+Made with 🖤 for the Persian dev community
+
+🇮🇷 Persian Docs · 📁 Structure · 🚀 Deploy
+
+</div>
+```
