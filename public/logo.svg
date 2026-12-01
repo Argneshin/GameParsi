@@ -1,32 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="GameParsi">
   <defs>
-    <!-- پس‌زمینه گرادیان قرمز سایت -->
-    <linearGradient id="gp-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ff5555"/>
-      <stop offset="0.55" stop-color="#c02828"/>
-      <stop offset="1" stop-color="#5a0808"/>
+    <!-- پس‌زمینه مشکی سایت -->
+    <linearGradient id="gp-bg" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#151515"/>
+      <stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+
+    <!-- Glow قرمز تیره، دقیقاً مثل body::before سایت (#8b0000 با opacity .18) -->
+    <radialGradient id="gp-glow" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#8b0000" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#8b0000" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- رنگ دسته Xbox = --white سایت -->
+    <linearGradient id="gp-pad" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="1" stop-color="#b8b8b8"/>
     </linearGradient>
 
     <!-- هایلایت شیشه‌ای بالا -->
     <linearGradient id="gp-gloss" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- سایه داخلی -->
-    <filter id="gp-inset" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
-      <feOffset in="blur" dx="0" dy="2" result="offset"/>
-      <feComposite in="SourceAlpha" in2="offset" operator="out" result="inner"/>
-      <feColorMatrix in="inner" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0.35 0" result="shadow"/>
-      <feBlend in="SourceGraphic" in2="shadow" mode="multiply"/>
-    </filter>
-
-    <!-- ماسک برای حروف GP -->
+    <!-- ماسک GP -->
     <mask id="gp-mask">
       <rect width="256" height="256" fill="white"/>
       <g fill="black">
@@ -63,12 +62,16 @@
     </mask>
   </defs>
 
-  <!-- بدنه گرد -->
+  <!-- بدنه گرد با پس‌زمینه مشکی سایت -->
   <rect width="256" height="256" rx="56" fill="url(#gp-bg)"/>
+  <rect width="256" height="256" rx="56" fill="url(#gp-glow)"/>
   <rect width="256" height="256" rx="56" fill="url(#gp-gloss)"/>
 
-  <!-- دسته Xbox -->
-  <g filter="url(#gp-inset)" mask="url(#gp-mask)">
+  <!-- حاشیه باریک هم‌رنگ --border -->
+  <rect x="1" y="1" width="254" height="254" rx="55" stroke="#303030" stroke-width="1.5"/>
+
+  <!-- دسته Xbox (سفید مایل به خاکستری سایت) -->
+  <g mask="url(#gp-mask)">
     <!-- گریپ چپ -->
     <path d="M58 92
              C 34 92, 22 108, 24 138
@@ -76,45 +79,39 @@
              C 76 194, 82 172, 88 152
              C 92 138, 96 124, 98 114
              C 100 100, 84 92, 58 92 Z"
-          fill="#ffffff"/>
-
-    <!-- گریپ راست (mirror) -->
+          fill="url(#gp-pad)"/>
+    <!-- گریپ راست -->
     <path d="M198 92
              C 222 92, 234 108, 232 138
              C 230 170, 216 194, 198 194
              C 180 194, 174 172, 168 152
              C 164 138, 160 124, 158 114
              C 156 100, 172 92, 198 92 Z"
-          fill="#ffffff"/>
-
+          fill="url(#gp-pad)"/>
     <!-- بدنه مرکزی -->
     <path d="M98 110
              C 108 92, 148 92, 158 110
              C 164 122, 160 138, 148 150
              C 136 158, 120 158, 108 150
              C 96 138, 92 122, 98 110 Z"
-          fill="#ffffff"/>
-
-    <!-- جزئیات: شیار بالا -->
-    <rect x="112" y="96" width="32" height="4" rx="2" fill="#5a0808" opacity="0.18"/>
+          fill="url(#gp-pad)"/>
   </g>
 
-  <!-- دکمه‌های کوچیک روی گریپ‌ها -->
-  <g fill="#5a0808" opacity="0.9">
-    <!-- دکمه A (راست) -->
-    <circle cx="206" cy="126" r="5"/>
-    <!-- دکمه B (راست) -->
-    <circle cx="222" cy="138" r="5"/>
-    <!-- دکمه X (چپ) -->
-    <circle cx="50" cy="126" r="5"/>
-    <!-- دکمه Y (چپ) -->
-    <circle cx="34" cy="138" r="5"/>
+  <!-- دکمه‌ها با قرمز سایت #ff4545 -->
+  <g fill="#ff4545">
+    <circle cx="206" cy="126" r="4.5"/>
+    <circle cx="222" cy="138" r="4.5"/>
+    <circle cx="50" cy="126" r="4.5"/>
+    <circle cx="34" cy="138" r="4.5"/>
   </g>
 
-  <!-- برند زیرنویس -->
-  <text x="128" y="234"
+  <!-- خط جداکننده برند -->
+  <line x1="88" y1="216" x2="168" y2="216" stroke="#303030" stroke-width="1"/>
+
+  <!-- برند با رنگ muted سایت -->
+  <text x="128" y="236"
         font-family="Inter, Vazirmatn, system-ui, sans-serif"
-        font-size="13" font-weight="800"
-        letter-spacing="6" text-anchor="middle"
-        fill="#ffffff" fill-opacity="0.72">GAMEPARSI</text>
+        font-size="11" font-weight="800"
+        letter-spacing="5" text-anchor="middle"
+        fill="#929292">GAMEPARSI</text>
 </svg>
